@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080817">
+<title>BOYS VS GIRLS | BATTLE ARENA PRO</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap');
+*{box-sizing:border-box}
+:root{--a:#00d9ff;--b:#126dff;--glow:#00d9ff}
+body{margin:0;background:#070914;color:white;font-family:Cairo,Arial;min-height:100vh;transition:.4s;overflow-x:hidden}
+body.boys{--a:#00d9ff;--b:#126dff;--glow:#00d9ff;background:radial-gradient(ellipse at 15% 10%,#063e6c 0,transparent 40%),radial-gradient(ellipse at 90% 80%,#101c58 0,transparent 40%),#050914}
+body.girls{--a:#ff70cb;--b:#923cff;--glow:#ff70cb;background:radial-gradient(ellipse at 15% 10%,#71104e 0,transparent 40%),radial-gradient(ellipse at 90% 80%,#502080 0,transparent 40%),#100719}
+button,input{font:inherit}
+button{cursor:pointer;color:white;background:#17192d;border:1px solid #ffffff28;border-radius:13px;padding:12px 16px;font-weight:800;transition:.2s}
+button:hover{border-color:var(--a);box-shadow:0 0 17px var(--glow)}
+button:active{transform:scale(.97)}
+button:disabled{opacity:.4;cursor:not-allowed}
+header{position:sticky;top:0;z-index:5;background:#090b19eF;backdrop-filter:blur(15px);border-bottom:1px solid #ffffff20;padding:14px;text-align:center}
+.logo{font-size:22px;font-weight:900;letter-spacing:1px;text-shadow:0 0 16px var(--glow)}
+.logo span{color:#ff60b7}
+header small{color:#9ba4c8}
+nav{display:flex;gap:7px;padding:11px;overflow-x:auto;background:#090b19;position:sticky;top:76px;z-index:4}
+nav button{white-space:nowrap;font-size:13px;padding:9px 13px}
+nav button.active{background:linear-gradient(100deg,var(--b),#7b28c7);border:0}
+main{max-width:950px;margin:auto;padding:15px}
+.page{display:none;animation:appear .3s ease}
+.page.show{display:block}
+@keyframes appear{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+h1{font-size:27px;text-shadow:0 0 15px var(--glow)}
+h2{color:var(--a);font-size:21px}
+p{color:#c8cbe0;line-height:1.9}
+.hero{border:1px solid var(--a);border-radius:22px;overflow:hidden;background:#101426;box-shadow:0 0 30px #00cfff25}
+.hero img{width:100%;max-height:330px;object-fit:cover;display:block}
+.heroText{text-align:center;padding:18px}
+.heroText h1{font-size:30px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+.card,.panel{background:linear-gradient(145deg,#191b35dd,#101224ee);border:1px solid #ffffff20;border-radius:18px;padding:17px}
+.card{text-align:center}
+.emoji{font-size:38px}
+.score{font-size:32px;font-weight:900;color:var(--a);font-variant-numeric:tabular-nums}
+.big{width:100%;margin-top:9px;padding:14px}
+.primary{background:linear-gradient(100deg,var(--b),#812bd1);border:0}
+.boyCard{border-color:#00d9ff88;background:linear-gradient(145deg,#082c4c,#11172b)}
+.girlCard{border-color:#ff70cb88;background:linear-gradient(145deg,#50103f,#21132e)}
+input{width:100%;padding:13px;border-radius:11px;border:1px solid #ffffff35;background:#090d1d;color:white;margin:8px 0}
+input:focus{outline:1px solid var(--a)}
+.small{font-size:12px;color:#9ba2bd}
+.bar{height:9px;background:#292d47;border-radius:20px;overflow:hidden;margin:12px 0}
+.bar div{height:100%;background:linear-gradient(90deg,var(--b),var(--a));width:0;transition:.4s}
+.answer-list{display:grid;gap:9px;margin:15px 0}
+.answer-list button{text-align:right}
+.answer-list button.correct{border-color:#35e89a;background:#12442f}
+.answer-list button.wrong{border-color:#ff526e;background:#4a1827}
+.team-badge{display:inline-block;padding:7px 14px;border-radius:25px;background:#ffffff13;color:var(--a);margin:8px}
+.profile{text-align:center;padding:22px;border:1px solid var(--a);border-radius:20px;background:#12152ae8}
+.avatar{width:95px;height:95px;border-radius:50%;display:grid;place-items:center;margin:auto;font-size:48px;border:3px solid var(--a);box-shadow:0 0 25px var(--glow)}
+.stat{background:#ffffff0c;padding:14px;border-radius:13px;text-align:center;border:1px solid #ffffff20}
+.stat strong{display:block;font-size:24px;color:var(--a)}
+.log{padding:10px;border-bottom:1px solid #ffffff18;color:#dce2ff}
+.choice-screen{position:fixed;inset:0;z-index:20;background:#060815f7;display:flex;align-items:center;justify-content:center;padding:17px}
+.choice-box{max-width:540px;width:100%;text-align:center;padding:22px;border-radius:23px;border:1px solid #ffffff30;background:linear-gradient(145deg,#171b34,#0b1020);box-shadow:0 0 45px #00cfff30}
+.choice-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.choice{padding:22px 8px;min-height:175px;font-size:17px}
+.choice b{display:block;font-size:45px}
+footer{text-align:center;padding:25px;color:#858ba7}
+@media(max-width:520px){.logo{font-size:19px}.grid{gap:8px}.card,.panel{padding:13px}h1{font-size:23px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">⚔ BOYS <span>VS</span> GIRLS ⚔</div>
+ <small>BATTLE ARENA PRO • THE ULTIMATE CHALLENGE</small>
+</header>
+<nav id="nav">
+ <button data-page="home" class="active">🏠 الرئيسية</button>
+ <button data-page="arena">⚔ الساحة</button>
+ <button data-page="quiz">🧠 الأسئلة</button>
+ <button data-page="vote">🗳 التصويت</button>
+ <button data-page="sing">🎤 الغناء</button>
+ <button data-page="profile">👤 حسابي</button>
+ <button data-page="rank">🏆 الترتيب</button>
+ <button data-page="chat">💬 دردشة الفريق</button>
+ <button data-page="challenges">📮 صندوق الوريد</button>
+ <button data-page="admin" id="adminNav" style="display:none">👑 الإدارة</button>
+</nav>
+<main>
+<section id="home" class="page show">
+ <div class="hero">
+  <img src="poster.png" alt="صورة اللعبة" onerror="this.style.display='none'">
+  <div class="heroText">
+   <h1>THE BATTLE STARTS NOW</h1>
+   <p>اختار فريقك، ادخل التحديات، اجمع النقاط، واثبت مين الأقوى!</p>
+   <button class="primary big" data-go="arena">🔥 ادخل المعركة</button>
+  </div>
+ </div>
+ <div class="grid">
+  <div class="card boyCard"><div class="emoji">🛡️</div><h2>الأولاد</h2><div class="score" id="boysScore">0</div><small>نقطة</small></div>
+  <div class="card girlCard"><div class="emoji">👑</div><h2>البنات</h2><div class="score" id="girlsScore">0</div><small>نقطة</small></div>
+ </div>
+ <div class="panel"><h2>📢 آخر أخبار المعركة</h2><p id="announcement">أهلاً بك في ساحة المنافسة! اجمع النقاط وارفع ترتيب فريقك.</p></div>
+ <div class="panel"><h2>📊 تقدم المنافسة</h2><div class="bar"><div id="battleBar"></div></div><p id="battleText">المنافسة بدأت للتو!</p></div>
+</section>
+
+<section id="arena" class="page">
+ <h1>⚔ ساحة المعركة</h1>
+ <div class="panel"><h2>اختار فريقك</h2><p>فريقك هو هويتك داخل اللعبة.</p>
+  <div class="grid">
+   <button class="choice boyCard" data-team="boys"><b>🛡️</b>فريق الأولاد</button>
+   <button class="choice girlCard" data-team="girls"><b>👑</b>فريق البنات</button>
+  </div>
+  <div id="teamMessage" class="team-badge">لم تختار فريقك بعد</div>
+ </div>
+ <div class="grid">
+  <div class="card"><div class="emoji">⚡</div><h3>تحدي السرعة</h3><p>جاوب على سؤال بسرعة.</p><button data-go="quiz">ابدأ</button></div>
+  <div class="card"><div class="emoji">🎤</div><h3>تحدي الصوت</h3><p>سجل صوتك واستمع له.</p><button data-go="sing">ابدأ</button></div>
+  <div class="card"><div class="emoji">🗳️</div><h3>تحدي التصويت</h3><p>صوّت للفريق المفضل.</p><button data-go="vote">ابدأ</button></div>
+  <div class="card"><div class="emoji">🏆</div><h3>لوحة الأبطال</h3><p>شوف ترتيب الفرق.</p><button data-go="rank">افتح</button></div>
+ </div>
+</section>
+
+<section id="quiz" class="page">
+ <h1>🧠 ساحة الأسئلة</h1>
+ <div class="panel">
+  <p>الفريق الحالي: <b id="quizTeam">لم تختر فريقك</b></p>
+  <div id="qCount">السؤال 1</div>
+  <div class="bar"><div id="qBar"></div></div>
+  <h2 id="question">جاهز للتحدي؟</h2>
+  <div id="answers" class="answer-list"></div>
+  <p id="qFeedback"></p>
+  <button class="primary big" id="nextQ" style="display:none">السؤال التالي ➜</button>
+  <button class="big" id="restartQ">ابدأ مجموعة جديدة</button>
+ </div>
+</section>
+
+<section id="vote" class="page">
+ <h1>🗳️ ساحة التصويت</h1>
+ <div class="panel">
+  <h2>مين يستحق الفوز؟</h2>
+  <p>كل تصويت يضيف نقطة واحدة للفريق المختار. التصويت هنا تجريبي ومحفوظ على هذا الجهاز.</p>
+  <div class="grid">
+   <button class="boyCard big" data-vote="boys">🔵 صوّت للأولاد</button>
+   <button class="girlCard big" data-vote="girls">💗 صوّت للبنات</button>
+  </div>
+  <h2>نتائج التصويت</h2>
+  <p>الأولاد: <b id="vb">0</b> صوت</p><div class="bar"><div id="vbb"></div></div>
+  <p>البنات: <b id="vg">0</b> صوت</p><div class="bar"><div id="vgg"></div></div>
+  <p id="voteMessage"></p>
+ </div>
+</section>
+
+<section id="sing" class="page">
+ <h1>🎤 تحدي الغناء</h1>
+ <div class="panel">
+  <p>سجل مقطعك الصوتي ثم استمع إليه. التسجيل محفوظ مؤقتًا في الصفحة على جهازك.</p>
+  <button class="primary big" id="recordBtn">🔴 ابدأ التسجيل</button>
+  <p id="recordStatus">جاهز للتسجيل</p>
+  <audio id="player" controls style="width:100%;display:none"></audio>
+  <button class="big" id="singPoint" disabled>⭐ أضف نقاط المشاركة لفريقي</button>
+  <p class="small">تحتاج إلى السماح للمتصفح باستخدام الميكروفون. التصويت بين تسجيلات أشخاص مختلفين يحتاج مشاركة التسجيلات أو قاعدة بيانات أونلاين.</p>
+ </div>
+</section>
+
+<section id="profile" class="page">
+ <h1>👤 ملف اللاعب</h1>
+ <div class="profile">
+  <div class="avatar" id="avatar">⚔️</div>
+  <h2 id="profileName">لاعب جديد</h2>
+  <div class="team-badge" id="profileTeam">لم تختر فريقك</div>
+  <h2 id="profileRank">🌟 مبتدئ</h2>
+ </div>
+ <div class="panel">
+  <h2>اسمك في اللعبة</h2>
+  <input id="nameInput" maxlength="20" placeholder="اكتب اسم اللاعب">
+  <button class="primary big" id="saveName">حفظ الاسم</button>
+  <button class="big" id="pickTeam">تغيير الفريق</button>
+ </div>
+ <div class="grid">
+  <div class="stat">نقاط فريقك<strong id="myPoints">0</strong></div>
+  <div class="stat">مستواك<strong id="myLevel">1</strong></div>
+ </div>
+ <div class="panel"><h2>🏅 الإنجازات</h2><div id="achievements"></div></div>
+</section>
+
+<section id="rank" class="page">
+ <h1>🏆 لوحة الترتيب</h1>
+ <div class="grid">
+  <div class="card boyCard"><div class="emoji">🛡️</div><h2>الأولاد</h2><div class="score" id="rb">0</div></div>
+  <div class="card girlCard"><div class="emoji">👑</div><h2>البنات</h2><div class="score" id="rg">0</div></div>
+ </div>
+ <div class="panel" id="winner">المنافسة بدأت!</div>
+ <div class="panel"><h2>📜 سجل النقاط</h2><div id="history"><p>لا توجد نتائج بعد.</p></div></div>
+ <button class="big" id="reset">إعادة ضبط النتائج</button>
+</section>
+
+<section id="admin" class="page">
+ <div class="panel">
+  <h1>👑 لوحة المدير العام</h1>
+  <button class="big" id="adminRefresh">🔄 تحديث البيانات</button>
+  <p id="adminMessage">إدارة طلبات الانضمام والمشرفين والأعضاء.</p>
+ </div>
+ <div class="panel">
+  <h2>📨 طلبات فريق الأولاد</h2><div id="boysRequests">اضغط تحديث البيانات</div>
+ </div>
+ <div class="panel">
+  <h2>📨 طلبات فريق البنات</h2><div id="girlsRequests">اضغط تحديث البيانات</div>
+ </div>
+ <div class="panel">
+  <h2>🛡️ تعيين مشرف فريق</h2>
+  <input id="modUsername" placeholder="اسم المستخدم" style="padding:12px;width:100%;box-sizing:border-box">
+  <select id="modTeam" style="padding:12px;width:100%;margin-top:8px">
+   <option value="boys">🔵 فريق الأولاد</option>
+   <option value="girls">💗 فريق البنات</option>
+  </select>
+  <button class="big" id="appointMod">تعيين مشرف</button>
+ </div>
+ <div class="panel">
+  <h2>👥 جميع الحسابات</h2><div id="adminUsers">اضغط تحديث البيانات</div>
+ </div>
+</section>
+
+
+<section id="chat" class="page">
+ <div class="panel">
+  <h2>💬 دردشة الفريق</h2>
+  <p>مساحة لأعضاء فريقك للتعاون والتنسيق.</p>
+  <label id="adminChatTeamWrap" style="display:none;margin:10px 0">اختر دردشة الفريق:
+<select id="adminChatTeam" style="padding:10px;margin:5px">
+<option value="boys">🔵 الأولاد</option>
+<option value="girls">💗 البنات</option>
+</select></label>
+<div id="teamChatMessages" style="max-height:300px;overflow:auto"></div>
+  <textarea id="teamChatText" maxlength="500" placeholder="اكتب رسالة لفريقك..." style="width:100%;box-sizing:border-box;padding:12px;margin-top:10px"></textarea>
+  <button class="big" id="sendTeamChat">إرسال الرسالة</button>
+  <button class="big" id="refreshTeamChat">تحديث الدردشة</button>
+ </div>
+</section>
+<section id="challenges" class="page">
+ <div class="panel">
+  <h2>📮 صندوق الوريد 😂</h2>
+  <p>ابعثوا تحديًا للفريق المنافس، من غير محادثة خاصة.</p>
+  <textarea id="challengeText" maxlength="500" placeholder="اكتبوا تحديكم للفريق المنافس..." style="width:100%;box-sizing:border-box;padding:12px"></textarea>
+  <button class="big" id="sendChallenge">📨 إرسال التحدي</button>
+  <p id="challengeNotice" style="color:#ffd166"></p>
+ </div>
+ <div class="panel">
+  <h2>📬 التحديات الواردة والصادرة</h2>
+  <div id="challengeList"></div>
+  <button class="big" id="refreshChallenges">🔄 تحديث الصندوق</button>
+ </div>
+</section>
+
+</main>
+<footer>BOYS VS GIRLS • BATTLE ARENA PRO</footer>
+
+<div id="teamScreen" class="choice-screen">
+ <div class="choice-box">
+  <div style="font-size:42px">⚔️</div>
+  <h1>اختر فريقك</h1>
+  <p>اختيارك هيحدد عالمك وألوانك داخل اللعبة!</p>
+  <div class="choice-grid">
+   <button class="choice boyCard" data-start="boys"><b>🛡️</b>الأولاد<small> BLUE FORCE</small></button>
+   <button class="choice girlCard" data-start="girls"><b>👑</b>البنات<small> PINK FORCE</small></button>
+  </div>
+ </div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const read=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))??f}catch(e){return f}};
+let data=read('battleData',{scores:{boys:0,girls:0},votes:{boys:0,girls:0},history:[]});
+let team=localStorage.getItem('battleTeam')||'';
+let player=localStorage.getItem('battlePlayerName')||'لاعب جديد';
+let quizIndex=0,quizSet=[],answered=false,recording=false,recorder=null,recordBlob=null;
+
+function persist(){localStorage.setItem('battleData',JSON.stringify(data));render()}
+function addPoints(t,n,reason){
+ if(!t)return alert('اختار فريقك الأول من الساحة');
+ data.scores[t]+=n;
+ data.history.unshift({team:t,points:n,reason,time:new Date().toLocaleString('ar-EG')});
+ data.history=data.history.slice(0,40);
+ persist();
+ $('announcement').textContent='تمت إضافة '+n+' نقطة إلى '+(t==='boys'?'فريق الأولاد':'فريق البنات')+' بسبب '+reason;
+}
+function chooseTeam(t){
+ team=t;localStorage.setItem('battleTeam',t);
+ document.body.classList.remove('boys','girls');document.body.classList.add(t);
+ $('teamScreen').style.display='none';
+ $('teamMessage').textContent=t==='boys'?'🔵 أنت ضمن فريق الأولاد':'💗 أنت ضمن فريق البنات';
+ render();showPage('home');
+}
+function showPage(id){
+ document.querySelectorAll('.page').forEach(x=>x.classList.remove('show'));
+ $(id).classList.add('show');
+ document.querySelectorAll('nav [data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+ if(id==='profile')renderProfile();
+ if(id==='quiz')$('quizTeam').textContent=team==='boys'?'🔵 الأولاد':team==='girls'?'💗 البنات':'اختر فريقك';
+}
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.go)));
+document.querySelectorAll('[data-team],[data-start]').forEach(b=>b.addEventListener('click',()=>chooseTeam(b.dataset.team||b.dataset.start)));
+document.querySelectorAll('[data-vote]').forEach(b=>b.addEventListener('click',()=>{
+ let t=b.dataset.vote;data.votes[t]++;addPoints(t,1,'تصويت');$('voteMessage').textContent='تم تسجيل تصويتك بنجاح!';
+}));
+function render(){
+ let a=data.scores.boys,b=data.scores.girls,total=a+b;
+ $('boysScore').textContent=a.toLocaleString();$('girlsScore').textContent=b.toLocaleString();
+ $('rb').textContent=a.toLocaleString();$('rg').textContent=b.toLocaleString();
+ $('winner').textContent=a===b?'🤝 تعادل! المعركة مستمرة':a>b?'🔵 الأولاد في المقدمة!':'💗 البنات في المقدمة!';
+ $('battleBar').style.width=(total?Math.max(3,a/total*100):50)+'%';
+ $('battleText').textContent='الأولاد '+a+' نقطة — البنات '+b+' نقطة';
+ $('vb').textContent=data.votes.boys;$('vg').textContent=data.votes.girls;
+ let vt=data.votes.boys+data.votes.girls;
+ $('vbb').style.width=(vt?data.votes.boys/vt*100:0)+'%';
+ $('vgg').style.width=(vt?data.votes.girls/vt*100:0)+'%';
+ $('history').innerHTML=data.history.length?data.history.map(h=>'<div class="log">'+(h.team==='boys'?'🔵 الأولاد':'💗 البنات')+' +' +h.points+' نقطة — '+h.reason+'<br><small>'+h.time+'</small></div>').join(''):'<p>لا توجد نتائج بعد.</p>';
+}
+const questions=[
+ ['ما عاصمة مصر؟',['القاهرة','الإسكندرية','أسوان'],0],
+ ['كم عدد أيام الأسبوع؟',['5','7','10'],1],
+ ['ما الكوكب الأحمر؟',['المريخ','الزهرة','زحل'],0],
+ ['ناتج 9 × 8؟',['63','72','81'],1],
+ ['ما أكبر محيط؟',['الهندي','الأطلسي','الهادئ'],2],
+ ['كم ضلعًا للمثلث؟',['3','4','5'],0],
+ ['ما الحيوان المعروف بملك الغابة؟',['الفيل','الأسد','الحصان'],1],
+ ['ما لغة بناء صفحات الويب؟',['HTML','Python','SQL'],0],
+ ['كم دقيقة في الساعة؟',['30','60','100'],1],
+ ['ما أقرب نجم للأرض؟',['الشمس','سيريوس','النجم القطبي'],0],
+ ['ما ناتج 12 + 15؟',['25','27','29'],1],
+ ['أي عضو يضخ الدم؟',['الرئة','القلب','الكبد'],1]
+];
+function startQuiz(){
+ quizSet=[...questions].sort(()=>Math.random()-.5).slice(0,5);quizIndex=0;loadQuestion();
+}
+function loadQuestion(){
+ answered=false;let q=quizSet[quizIndex];
+ $('qCount').textContent='السؤال '+(quizIndex+1)+' من '+quizSet.length;
+ $('qBar').style.width=((quizIndex+1)/quizSet.length*100)+'%';
+ $('question').textContent=q[0];$('qFeedback').textContent='';$('nextQ').style.display='none';
+ $('answers').innerHTML='';
+ q[1].forEach((v,i)=>{
+  let b=document.createElement('button');b.textContent=v;
+  b.onclick=()=>{
+   if(answered)return;answered=true;
+   [...$('answers').children].forEach(x=>x.disabled=true);
+   if(i===q[2]){b.classList.add('correct');$('qFeedback').textContent='إجابة صحيحة! +10 نقاط 🎉';addPoints(team,10,'إجابة صحيحة')}
+   else{b.classList.add('wrong');$('qFeedback').textContent='إجابة غير صحيحة. حظ أفضل في السؤال القادم!';}
+   $('nextQ').style.display='block';
+   $('nextQ').textContent=quizIndex===quizSet.length-1?'إنهاء التحدي':'السؤال التالي ➜';
+  };
+  $('answers').appendChild(b);
+ });
+}
+$('nextQ').onclick=()=>{
+ quizIndex++;
+ if(quizIndex>=quizSet.length){$('question').textContent='🏆 انتهى التحدي!';$('answers').innerHTML='';$('nextQ').style.display='none';$('qFeedback').textContent='أحسنت! يمكنك بدء مجموعة جديدة.'}
+ else loadQuestion();
+};
+$('restartQ').onclick=startQuiz;
+
+$('saveName').onclick=()=>{
+ let n=$('nameInput').value.trim();if(!n)return alert('اكتب اسمك');
+ player=n;localStorage.setItem('battlePlayerName',player);renderProfile();alert('تم حفظ الاسم');
+};
+$('pickTeam').onclick=()=>{$('teamScreen').style.display='flex'};
+function renderProfile(){
+ let pts=team?data.scores[team]:0;
+ $('profileName').textContent=player;$('nameInput').value=player==='لاعب جديد'?'':player;
+ $('profileTeam').textContent=team==='boys'?'🔵 فريق الأولاد':team==='girls'?'💗 فريق البنات':'لم تختر فريقك';
+ $('avatar').textContent=team==='boys'?'🛡️':team==='girls'?'👑':'⚔️';
+ $('myPoints').textContent=pts.toLocaleString();$('myLevel').textContent=Math.floor(pts/50)+1;
+ $('profileRank').textContent=pts>=1000?'👑 أسطورة':pts>=500?'💎 محترف':pts>=200?'🔥 ذهبي':pts>=50?'⚡ فضي':'🌟 مبتدئ';
+ let achievements=[['🎮 أول دخول',true],['⭐ 50 نقطة',pts>=50],['🔥 200 نقطة',pts>=200],['💎 500 نقطة',pts>=500],['👑 1000 نقطة',pts>=1000]];
+ $('achievements').innerHTML=achievements.map(x=>'<div class="log">'+x[0]+' '+(x[1]?'✅':'🔒')+'</div>').join('');
+}
+let streamRef=null;
+$('recordBtn').onclick=async()=>{
+ if(!recording){
+  try{
+   streamRef=await navigator.mediaDevices.getUserMedia({audio:true});
+   let types=['audio/webm;codecs=opus','audio/webm','audio/mp4'];
+   let type=types.find(x=>MediaRecorder.isTypeSupported(x));
+   recorder=new MediaRecorder(streamRef,type?{mimeType:type}:{});
+   let chunks=[];recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+   recorder.onstop=()=>{
+    recordBlob=new Blob(chunks,{type:recorder.mimeType||'audio/webm'});
+    $('player').src=URL.createObjectURL(recordBlob);$('player').style.display='block';
+    $('singPoint').disabled=false;streamRef.getTracks().forEach(t=>t.stop());
+   };
+   recorder.start();recording=true;$('recordBtn').textContent='⏹ إيقاف التسجيل';$('recordStatus').textContent='🔴 جاري التسجيل...';
+  }catch(e){$('recordStatus').textContent='تعذر فتح الميكروفون. اسمح للمتصفح باستخدامه.'}
+ }else{
+  recorder.stop();recording=false;$('recordBtn').textContent='🔴 ابدأ التسجيل';$('recordStatus').textContent='تم التسجيل! استمع لصوتك.';
+ }
+};
+$('singPoint').onclick=()=>{addPoints(team,5,'المشاركة في تحدي الغناء');$('singPoint').disabled=true};
+$('reset').onclick=()=>{
+ if(confirm('هل تريد مسح جميع النقاط والتصويتات والسجل؟ لا يمكن التراجع.')){
+  data={scores:{boys:0,girls:0},votes:{boys:0,girls:0},history:[]};persist();
+ }
+};
+render();
+if(team){document.body.classList.add(team);$('teamScreen').style.display='none';$('teamMessage').textContent=team==='boys'?'🔵 أنت ضمن فريق الأولاد':'💗 أنت ضمن فريق البنات'}
+else $('teamScreen').style.display='flex';
+startQuiz();
+</script>
+
+<div id="authScreen" style="position:fixed;inset:0;z-index:99999;background:#080808;display:flex;align-items:center;justify-content:center;padding:18px;color:white;font-family:Arial">
+  <div style="width:100%;max-width:390px;background:#141414;border:1px solid #333;border-radius:18px;padding:22px;text-align:center">
+    <h2 style="color:#ff1744">⚔ BATTLE ARENA</h2>
+    <p>سجّل دخولك أو أنشئ حسابًا للانضمام لفريق</p>
+    <input id="authUser" placeholder="اسم المستخدم" maxlength="20" style="box-sizing:border-box;width:100%;padding:13px;margin:7px 0;background:#222;color:white;border:1px solid #555;border-radius:9px">
+    <input id="authPass" type="password" placeholder="كلمة المرور (8 أحرف على الأقل)" style="box-sizing:border-box;width:100%;padding:13px;margin:7px 0;background:#222;color:white;border:1px solid #555;border-radius:9px">
+    <select id="authTeam" style="box-sizing:border-box;width:100%;padding:13px;margin:7px 0;background:#222;color:white;border:1px solid #555;border-radius:9px">
+      <option value="boys">🔵 فريق الأولاد</option>
+      <option value="girls">💗 فريق البنات</option>
+    </select>
+    <button id="authRegister" style="width:100%;padding:13px;margin-top:9px;background:#ff1744;color:white;border:0;border-radius:9px;font-weight:bold">إنشاء حساب وطلب انضمام</button>
+    <button id="authLogin" style="width:100%;padding:13px;margin-top:9px;background:#263238;color:white;border:1px solid #555;border-radius:9px">تسجيل الدخول</button>
+    <p id="authMessage" style="color:#ffd166;line-height:1.6"></p>
+  </div>
+</div>
+
+
+<script>
+(async function(){
+  const msg = document.getElementById('authMessage');
+  const screen = document.getElementById('authScreen');
+  const teamScreen = document.getElementById('teamScreen');
+
+  function showMessage(t){ msg.textContent = t; }
+
+  async function request(url, body){
+    const r = await fetch(url, {
+      method: body ? 'POST' : 'GET',
+      headers: body ? {'Content-Type':'application/json'} : {},
+      credentials:'same-origin',
+      body: body ? JSON.stringify(body) : undefined
+    });
+    let d = {};
+    try { d = await r.json(); } catch(e) {}
+    if(!r.ok) throw new Error(d.message || d.error || 'حصل خطأ في الاتصال');
+    return d;
+  }
+
+
+  const adminMessage = document.getElementById('adminMessage');
+  const safeText = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  async function loadAdmin(){
+    if(!window.battleCurrentUser || window.battleCurrentUser.role !== 'admin') return;
+    try {
+      adminMessage.textContent = 'جاري تحميل البيانات...';
+      const [boys, girls, users] = await Promise.all([
+        request('/api/moderation/requests?team=boys'),
+        request('/api/moderation/requests?team=girls'),
+        request('/api/admin/users')
+      ]);
+      for (const [teamName, data] of [['boys',boys],['girls',girls]]) {
+        const box = document.getElementById(teamName + 'Requests');
+        box.replaceChildren();
+        if(!data.requests || !data.requests.length){ box.textContent = 'لا توجد طلبات معلقة.'; continue; }
+        data.requests.forEach(u => {
+          const row = document.createElement('div');
+          row.style.cssText = 'padding:10px;border-bottom:1px solid #555';
+          const name = document.createElement('b'); name.textContent = u.username;
+          const approve = document.createElement('button'); approve.textContent = 'قبول';
+          const reject = document.createElement('button'); reject.textContent = 'رفض';
+          approve.onclick = () => moderate(u.id, 'approve');
+          reject.onclick = () => moderate(u.id, 'reject');
+          row.append(name, document.createTextNode(' '), approve, reject);
+          box.append(row);
+        });
+      }
+      const box = document.getElementById('adminUsers');
+      box.replaceChildren();
+      (users.users || []).forEach(u => {
+        const row = document.createElement('div');
+        row.style.cssText = 'padding:9px;border-bottom:1px solid #555';
+        row.textContent = `${u.username} — ${u.role} — ${u.team || 'بدون فريق'} — ${u.status}`;
+        if(u.role === 'member' && u.status === 'approved'){
+          const kick = document.createElement('button');
+          kick.textContent = 'طرد';
+          kick.onclick = async () => {
+            if(!confirm('هل تريد طرد هذا العضو؟')) return;
+            try { await request('/api/moderation/members/' + encodeURIComponent(u.id) + '/kick', {}); await loadAdmin(); }
+            catch(e){ adminMessage.textContent = e.message; }
+          };
+          row.append(' ', kick);
+        }
+        box.append(row);
+      });
+      adminMessage.textContent = 'تم تحديث بيانات الإدارة.';
+    } catch(e) { adminMessage.textContent = e.message; }
+  }
+
+  async function moderate(id, action){
+    try {
+      await request('/api/moderation/requests/' + encodeURIComponent(id) + '/' + action, {});
+      await loadAdmin();
+    } catch(e) { adminMessage.textContent = e.message; }
+  }
+
+  document.getElementById('adminRefresh').onclick = loadAdmin;
+  document.getElementById('appointMod').onclick = async () => {
+    const username = document.getElementById('modUsername').value.trim();
+    const team = document.getElementById('modTeam').value;
+    if(!username){ adminMessage.textContent = 'اكتب اسم المستخدم أولًا.'; return; }
+    try {
+      const result = await request('/api/admin/moderators', {username, team});
+      adminMessage.textContent = result.message || 'تم تعيين المشرف.';
+      await loadAdmin();
+    } catch(e) { adminMessage.textContent = e.message; }
+  };
+
+  function enter(user){
+    if(!user || user.status !== 'approved'){
+      if(user && user.status === 'pending'){
+        showMessage('طلبك وصل! انتظر موافقة مشرف الفريق.');
+      } else {
+        showMessage('الحساب غير معتمد حاليًا. تواصل مع إدارة اللعبة.');
+      }
+      return;
+    }
+
+    window.battleCurrentUser = user;
+    const adminNav = document.getElementById('adminNav');
+    if(adminNav) adminNav.style.display = user.role === 'admin' ? '' : 'none';
+
+    const chatTeamWrap = document.getElementById('adminChatTeamWrap');
+    if(chatTeamWrap) chatTeamWrap.style.display = user.role === 'admin' ? 'block' : 'none';
+
+    player = user.username || 'لاعب';
+    team = user.team || 'boys';
+    localStorage.setItem('battlePlayerName', player);
+    if(user.team) localStorage.setItem('battleTeam', user.team);
+
+    document.body.classList.remove('boys','girls');
+    document.body.classList.add(team);
+    if(teamScreen) teamScreen.style.display = 'none';
+
+    const picker = document.getElementById('pickTeam');
+    if(picker) picker.style.display = 'none';
+
+    screen.style.display = 'none';
+    if(typeof render === 'function') render();
+    if(typeof renderProfile === 'function') renderProfile();
+    if(typeof showPage === 'function') showPage('home');
+  }
+
+  document.getElementById('authRegister').onclick = async function(){
+    const username = document.getElementById('authUser').value.trim();
+    const password = document.getElementById('authPass').value;
+    const teamChoice = document.getElementById('authTeam').value;
+
+    if(username.length < 3 || password.length < 8){
+      showMessage('اكتب اسمًا من 3 أحرف على الأقل وكلمة مرور من 8 أحرف.');
+      return;
+    }
+
+    try {
+      showMessage('جاري إرسال طلب الانضمام...');
+      await request('/api/register', {username, password, team:teamChoice});
+      showMessage('تم إنشاء الحساب وإرسال طلبك. انتظر موافقة مشرف الفريق، ثم سجّل الدخول.');
+    } catch(e) {
+      showMessage(e.message);
+    }
+  };
+
+  document.getElementById('authLogin').onclick = async function(){
+    const username = document.getElementById('authUser').value.trim();
+    const password = document.getElementById('authPass').value;
+    if(!username || !password){
+      showMessage('اكتب اسم المستخدم وكلمة المرور.');
+      return;
+    }
+
+    try {
+      showMessage('جاري تسجيل الدخول...');
+      const d = await request('/api/login', {username, password});
+      enter(d.user);
+    } catch(e) {
+      showMessage(e.message);
+    }
+  };
+
+  if(teamScreen) teamScreen.style.display = 'none';
+  const picker = document.getElementById('pickTeam');
+  if(picker) picker.style.display = 'none';
+
+  try {
+    const d = await request('/api/me');
+    enter(d.user);
+  } catch(e) {
+    screen.style.display = 'flex';
+    showMessage('سجّل الدخول للمتابعة، أو أنشئ حسابًا جديدًا.');
+  }
+})();
+</script>
+
+
+<script>
+(function(){
+ const $ = id => document.getElementById(id);
+ async function api(url, body) {
+  const r = await fetch(url, {
+   method: body ? 'POST' : 'GET',
+   headers: body ? {'Content-Type':'application/json'} : {},
+   credentials:'same-origin',
+   body: body ? JSON.stringify(body) : undefined
+  });
+  const d = await r.json().catch(()=>({}));
+  if(!r.ok) throw new Error(d.error || 'تعذر الاتصال');
+  return d;
+ }
+ function addText(parent, text, tag='p') {
+  const el = document.createElement(tag);
+  el.textContent = text;
+  parent.appendChild(el);
+  return el;
+ }
+ async function loadChat(){
+  const box = $('teamChatMessages');
+  try {
+   const isAdmin = window.battleCurrentUser && window.battleCurrentUser.role === 'admin';
+   const selectedTeam = $('adminChatTeam') ? $('adminChatTeam').value : 'boys';
+   const d = await api('/api/chat' + (isAdmin ? '?team=' + selectedTeam : ''));
+   box.replaceChildren();
+   if(!d.messages.length) addText(box, 'لسه مفيش رسائل. ابدأوا الكلام!');
+   d.messages.forEach(m => addText(box, m.username + ': ' + m.text));
+   box.scrollTop = box.scrollHeight;
+  } catch(e) { box.textContent = e.message; }
+ }
+ async function loadChallenges(){
+  const box = $('challengeList');
+  try {
+   const d = await api('/api/challenges');
+   box.replaceChildren();
+   if(!d.challenges.length) addText(box, 'الصندوق فاضي حاليًا 😂');
+   d.challenges.slice().reverse().forEach(c => {
+    const card = document.createElement('div');
+    card.style.cssText = 'padding:12px;margin:10px 0;border:1px solid #555;border-radius:10px';
+    const from = c.from === 'boys' ? '🔵 الأولاد' : '💗 البنات';
+    const to = c.to === 'boys' ? '🔵 الأولاد' : '💗 البنات';
+    addText(card, from + ' إلى ' + to + ': ' + c.text, 'p');
+    if(c.answer) {
+     addText(card, 'إجابة الفريق: ' + c.answer, 'p');
+    } else if(c.to === (window.battleCurrentUser || {}).team) {
+     const input = document.createElement('textarea');
+     input.maxLength = 500;
+     input.placeholder = 'اكتبوا إجابة فريقكم...';
+     input.style.cssText = 'width:100%;box-sizing:border-box;padding:10px';
+     const button = document.createElement('button');
+     button.textContent = 'إرسال إجابة الفريق';
+     button.onclick = async () => {
+      try {
+       await api('/api/challenges/' + encodeURIComponent(c.id) + '/answer', {text:input.value});
+       $('challengeNotice').textContent = 'تم إرسال الإجابة!';
+       loadChallenges();
+      } catch(e) { $('challengeNotice').textContent = e.message; }
+     };
+     card.append(input, button);
+    } else {
+     addText(card, 'في انتظار رد الفريق المنافس.');
+    }
+    box.appendChild(card);
+   });
+  } catch(e) { box.textContent = e.message; }
+ }
+ $('sendTeamChat').onclick = async () => {
+  try {
+   const isAdmin = window.battleCurrentUser && window.battleCurrentUser.role === 'admin';
+   const selectedTeam = $('adminChatTeam') ? $('adminChatTeam').value : 'boys';
+   await api('/api/chat', {text:$('teamChatText').value, ...(isAdmin ? {team:selectedTeam} : {})});
+   $('teamChatText').value = '';
+   loadChat();
+  } catch(e) { alert(e.message); }
+ };
+ const adminChatWrap = $('adminChatTeamWrap');
+ if(adminChatWrap && window.battleCurrentUser && window.battleCurrentUser.role === 'admin') adminChatWrap.style.display = 'block';
+ if($('adminChatTeam')) $('adminChatTeam').onchange = loadChat;
+ $('refreshTeamChat').onclick = loadChat;
+ $('sendChallenge').onclick = async () => {
+  try {
+   const d = await api('/api/challenges', {text:$('challengeText').value});
+   $('challengeText').value = '';
+   $('challengeNotice').textContent = d.message;
+   loadChallenges();
+  } catch(e) { $('challengeNotice').textContent = e.message; }
+ };
+ $('refreshChallenges').onclick = loadChallenges;
+ document.querySelectorAll('nav [data-page="chat"],nav [data-page="challenges"]').forEach(b => {
+  b.addEventListener('click', () => {
+   if(b.dataset.page === 'chat') loadChat();
+   if(b.dataset.page === 'challenges') loadChallenges();
+  });
+ });
+ setInterval(() => {
+  if(window.battleCurrentUser && window.battleCurrentUser.status === 'approved') {
+   const page = document.querySelector('.page.show');
+   if(page && page.id === 'chat') loadChat();
+   if(page && page.id === 'challenges') loadChallenges();
+  }
+ }, 15000);
+})();
+</script>
+
+</body>
+</html>

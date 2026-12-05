@@ -1,0 +1,10 @@
+node_modules/
+data/
+*.session-secret
+server.js
+server-before-*.js
+index-backup.html
+index-before-*.html
+package-lock.json
+package.json
+add-profile.py
